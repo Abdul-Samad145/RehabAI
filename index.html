@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#2563EB" />
+  <title>RehabAI | AI Physiotherapy Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Socket.IO for real-time communication -->
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="shell">
+
+
+    <main class="dashboard">
+      <section class="dashboard-grid">
+
+        <!-- ── Left: Camera Panel ─────────────────────────────────── -->
+        <article class="card camera-panel reveal delay-1">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Live Camera</p>
+              <h3>AI posture detection</h3>
+            </div>
+            <span class="live-chip"><span class="live-chip-dot"></span> Tracking</span>
+          </div>
+
+          <div class="camera-stage" aria-label="Live camera preview placeholder">
+            <!-- HUD Overlays -->
+            <div class="hud-metrics">
+              <div class="hud-stat">
+                <span class="hud-label">REPS</span>
+                <strong class="metric-tile:nth-child(1) strong">0 / 10</strong>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">SCORE</span>
+                <strong>0%</strong>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">TIME</span>
+                <strong>00:00</strong>
+              </div>
+            </div>
+
+            <div class="camera-badge">CAM 01 - Auto framing</div>
+            <div class="camera-status">Pose locked</div>
+            <div class="scan-line" aria-hidden="true"></div>
+
+            <svg class="pose-scan" viewBox="0 0 720 500" role="img" aria-label="Stylized posture tracking silhouette">
+              <defs>
+                <linearGradient id="scanStroke" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#7dd3fc" />
+                  <stop offset="50%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#22c55e" />
+                </linearGradient>
+              </defs>
+
+              <rect x="24" y="24" width="672" height="452" rx="30" class="scan-boundary" />
+              <g class="scan-grid" opacity="0.28">
+                <path d="M112 24V476M216 24V476M320 24V476M424 24V476M528 24V476M632 24V476" />
+                <path d="M24 106H696M24 188H696M24 270H696M24 352H696M24 434H696" />
+              </g>
+
+              <g class="pose-figure">
+                <circle class="joint head" cx="360" cy="106" r="22" />
+                <circle class="joint neck" cx="360" cy="154" r="9" />
+                <circle class="joint shoulder-left" cx="307" cy="176" r="10" />
+                <circle class="joint shoulder-right" cx="413" cy="176" r="10" />
+                <circle class="joint elbow-left" cx="276" cy="228" r="9" />
+                <circle class="joint elbow-right" cx="444" cy="228" r="9" />
+                <circle class="joint wrist-left" cx="250" cy="286" r="8" />
+                <circle class="joint wrist-right" cx="470" cy="286" r="8" />
+                <circle class="joint hip-left" cx="329" cy="246" r="11" />
+                <circle class="joint hip-right" cx="391" cy="246" r="11" />
+                <circle class="joint knee-left" cx="307" cy="338" r="10" />
+                <circle class="joint knee-right" cx="413" cy="338" r="10" />
+                <circle class="joint ankle-left" cx="289" cy="426" r="9" />
+                <circle class="joint ankle-right" cx="431" cy="426" r="9" />
+
+                <path class="bone" d="M360 128V154" />
+                <path class="bone" d="M360 163L307 176" />
+                <path class="bone" d="M360 163L413 176" />
+                <path class="bone" d="M307 176L276 228L250 286" />
+                <path class="bone" d="M413 176L444 228L470 286" />
+                <path class="bone" d="M360 154L329 246L307 338L289 426" />
+                <path class="bone" d="M360 154L391 246L413 338L431 426" />
+                <path class="bone" d="M329 246H391" />
+              </g>
+
+              <g class="keypoints">
+                <circle cx="360" cy="106" r="5" />
+                <circle cx="307" cy="176" r="4" />
+                <circle cx="413" cy="176" r="4" />
+                <circle cx="329" cy="246" r="4" />
+                <circle cx="391" cy="246" r="4" />
+                <circle cx="307" cy="338" r="4" />
+                <circle cx="413" cy="338" r="4" />
+              </g>
+            </svg>
+
+            <!-- Feedback Overlay at bottom of camera -->
+            <div class="camera-feedback-overlay feedback-panel success" id="feedbackOverlay">
+              <span class="feedback-overlay-icon" id="feedbackIcon">✓</span>
+              <div class="feedback-overlay-body">
+                <h3 id="feedbackTitle">Good posture</h3>
+                <p class="feedback-copy" id="feedbackCopy">Press Start Session to begin tracking.</p>
+              </div>
+              <p class="motivation" id="motivationText">Get into position and press Start.</p>
+            </div>
+          </div>
+
+          <div class="control-row desktop-controls">
+            <button class="btn btn-green" type="button"><span class="btn-icon">▶</span>Start Session</button>
+            <button class="btn btn-amber" type="button"><span class="btn-icon">⏸</span>Pause</button>
+            <button class="btn btn-red" type="button"><span class="btn-icon">⏹</span>Stop &amp; Save</button>
+            <button class="btn btn-neutral" type="button"><span class="btn-icon">↺</span>Reset</button>
+          </div>
+        </article>
+
+        <!-- ── Right: Side Stack ─────────────────────────────────── -->
+        <aside class="side-stack">
+          <section class="card details-panel reveal delay-2">
+            <p class="section-kicker">Exercise details</p>
+            <h3 id="exerciseName">Assisted Squat</h3>
+            <p class="details-text" id="exerciseDetails">Target: knee. Safety: keep knees aligned with toes.</p>
+          </section>
+
+          <section class="card gif-panel reveal delay-3">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Motion Guide</p>
+                <h3>Correct motion</h3>
+              </div>
+              <span class="mini-pill">Guidance</span>
+            </div>
+            <div class="gif-frame">
+              <canvas id="stickmanCanvas" width="320" height="200"></canvas>
+            </div>
+            <p class="gif-caption">Keep the motion smooth and stable.</p>
+          </section>
+
+          <section class="card progress-panel reveal delay-4">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Progress</p>
+                <h3>Session snapshot</h3>
+              </div>
+              <span class="mini-pill">Live</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-tile">
+                <span class="metric-label">Reps</span>
+                <strong>0 / 10</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Accuracy</span>
+                <strong>0%</strong>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Timer</span>
+                <strong>00:00</strong>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+      </section>
+    </main>
+
+    <nav class="mobile-actions" aria-label="Session controls">
+      <button class="btn btn-green" type="button"><span class="btn-icon">▶</span>Start</button>
+      <button class="btn btn-amber" type="button"><span class="btn-icon">⏸</span>Pause</button>
+      <button class="btn btn-red" type="button"><span class="btn-icon">⏹</span>Stop</button>
+      <button class="btn btn-neutral" type="button"><span class="btn-icon">↺</span>Reset</button>
+    </nav>
+  </div>
+  
+  <script src="/assets/js/stickman.js"></script>
+  <!-- Main application script -->
+  <script src="app.js"></script>
+</body>
+</html>

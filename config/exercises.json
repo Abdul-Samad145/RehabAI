@@ -1,0 +1,118 @@
+{
+  "knee pain": [
+    {
+      "id": "squat",
+      "name": "Assisted Squat",
+      "description": "Bend both knees while keeping the chest lifted, then return to standing. Use a chair or wall for support if needed.",
+      "target_joint": "knee",
+      "difficulty": "Beginner",
+      "goal_reps": 10,
+      "safety_notes": "Stop if sharp knee pain occurs. Keep knees aligned with toes."
+    },
+    {
+      "id": "leg_raise",
+      "name": "Straight Leg Raise",
+      "description": "Lift one straight leg forward while keeping the knee extended and core stable.",
+      "target_joint": "hip",
+      "difficulty": "Beginner",
+      "goal_reps": 12,
+      "safety_notes": "Avoid swinging the leg. Move slowly and keep posture upright."
+    },
+    {
+      "id": "step_up",
+      "name": "Controlled Step-Up",
+      "description": "Step onto a low platform with controlled knee alignment, then return slowly.",
+      "target_joint": "knee",
+      "difficulty": "Intermediate",
+      "goal_reps": 8,
+      "safety_notes": "Use a stable step and keep the knee from collapsing inward."
+    }
+  ],
+  "shoulder injury": [
+    {
+      "id": "arm_raise",
+      "name": "Forward Arm Raise",
+      "description": "Raise one arm forward to shoulder height with a soft elbow, then lower under control.",
+      "target_joint": "shoulder",
+      "difficulty": "Beginner",
+      "goal_reps": 10,
+      "safety_notes": "Do not shrug the shoulder. Stop if pain increases."
+    },
+    {
+      "id": "wall_pushup",
+      "name": "Wall Push-Up",
+      "description": "Stand facing a wall, bend the elbows to bring the chest toward the wall, then press back.",
+      "target_joint": "elbow",
+      "difficulty": "Beginner",
+      "goal_reps": 10,
+      "safety_notes": "Keep the body in a straight line and avoid locking the elbows."
+    },
+    {
+      "id": "shoulder_abduction",
+      "name": "Side Arm Raise",
+      "description": "Raise the arm out to the side until shoulder height, then lower slowly.",
+      "target_joint": "shoulder",
+      "difficulty": "Intermediate",
+      "goal_reps": 8,
+      "safety_notes": "Keep movement pain-free and controlled."
+    }
+  ],
+  "back pain": [
+    {
+      "id": "posture_hold",
+      "name": "Posture Correction Hold",
+      "description": "Stand tall with shoulders relaxed, hips stacked under shoulders, and spine neutral.",
+      "target_joint": "spine",
+      "difficulty": "Beginner",
+      "goal_reps": 6,
+      "safety_notes": "Avoid forcing the back into an exaggerated arch."
+    },
+    {
+      "id": "hip_hinge",
+      "name": "Hip Hinge Drill",
+      "description": "Hinge from the hips with a neutral spine, then return to standing.",
+      "target_joint": "hip",
+      "difficulty": "Beginner",
+      "goal_reps": 10,
+      "safety_notes": "Keep the spine long and stop if symptoms radiate."
+    },
+    {
+      "id": "gentle_stretch",
+      "name": "Gentle Mobility Stretch",
+      "description": "Move slowly through a comfortable range while maintaining steady breathing.",
+      "target_joint": "spine",
+      "difficulty": "Beginner",
+      "goal_reps": 8,
+      "safety_notes": "This is not a pain tolerance test. Stay within a comfortable range."
+    }
+  ],
+  "post-surgery recovery": [
+    {
+      "id": "range_of_motion",
+      "name": "Controlled Range of Motion",
+      "description": "Move the target limb through a small, pain-free range with slow tempo.",
+      "target_joint": "multi-joint",
+      "difficulty": "Beginner",
+      "goal_reps": 8,
+      "safety_notes": "Follow clinician restrictions and avoid loaded movements."
+    },
+    {
+      "id": "weight_shift",
+      "name": "Supported Weight Shift",
+      "description": "Shift body weight gently from side to side while holding support.",
+      "target_joint": "hip",
+      "difficulty": "Beginner",
+      "goal_reps": 10,
+      "safety_notes": "Use support and avoid sudden movements."
+    },
+    {
+      "id": "posture_hold",
+      "name": "Recovery Posture Hold",
+      "description": "Hold a stable upright posture and breathe steadily.",
+      "target_joint": "spine",
+      "difficulty": "Beginner",
+      "goal_reps": 6,
+      "safety_notes": "Stop immediately if dizziness or surgical-site pain occurs."
+    }
+  ]
+}
